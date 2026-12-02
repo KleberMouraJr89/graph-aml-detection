@@ -143,7 +143,6 @@ class DirectedDFS: #Depth-First Search
                 stack.pop()
 
 
-
     def _mark(self, father, index:int):
         """
             Mark `vertice` as visited and store its parent in the DFS tree.
