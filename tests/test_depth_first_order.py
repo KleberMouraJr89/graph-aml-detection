@@ -9,7 +9,7 @@ import random
 
 import pytest
 
-from graphs.DepthFirstOrder import DepthFirstOrder
+from graphs.depth_first_order import DepthFirstOrder
 
 
 # ---------------------------------------------------------------------------

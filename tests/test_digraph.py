@@ -5,7 +5,7 @@ from collections import Counter
 
 import pytest
 
-from graphs.Digraph import Digraph
+from graphs.digraph import Digraph
 
 # Accounts: A=0, B=1, C=2, D=3, E=4
 EDGES = [(0, 1), (0, 2), (1, 2), (2, 0), (2, 3), (3, 4)]

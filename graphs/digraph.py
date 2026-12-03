@@ -1,7 +1,7 @@
 """
     Diagraph algorithm
 """
-from graphs.DirectedDFS import DirectedDFS
+from graphs.directed_dfs import DirectedDFS
 
 class Digraph:
     """ 

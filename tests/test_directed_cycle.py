@@ -1,6 +1,6 @@
 import pytest
 
-from graphs.DirectedCycle import DirectedCycle
+from graphs import DirectedCycle
 
 
 # Every test runs in both modes: recursive and iterative
