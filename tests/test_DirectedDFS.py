@@ -9,7 +9,7 @@ import random
 
 import pytest
 
-from DirectedDFS import DirectedDFS
+from graphs.DirectedDFS import DirectedDFS
 
 
 # ---------------------------------------------------------------------------
