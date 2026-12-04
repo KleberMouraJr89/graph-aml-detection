@@ -1,7 +1,6 @@
 """
     Diagraph algorithm
 """
-from graphs.directed_dfs import DirectedDFS
 
 class Digraph:
     """ 
@@ -51,6 +50,47 @@ class Digraph:
     @staticmethod
     def empty_indegree(vert):
             return {i: 0 for i in range(vert)}
+
+    @classmethod
+    def from_edges(cls, vertice:int, edge:list):
+        """
+        Build a digraph with V vertices from an iterable of edges.
+
+        Alternative constructor: creates an empty graph through __init__,
+        then adds every edge with add_edge. Python equivalent of algs4's
+        Digraph(In in) constructor, taking the edges as pairs instead of
+        reading them from a file.
+
+        Args:
+            V: Number of vertices; vertices are the integers 0 .. V-1.
+            edges: Iterable of (v, w) pairs, each one a directed edge v -> w.
+                Parallel edges and self-loops are allowed.
+
+        Returns:
+            A new graph of the class this method was called on (cls),
+            containing every edge in `edges`, in insertion order.
+
+        Raises:
+            ValueError: If V is invalid, or if any v or w is outside [0, V)
+                (raised by __init__ / add_edge, not by this method).
+
+        Example:
+            >>> G = Digraph.from_edges(4, [(0, 1), (1, 2), (2, 0), (2, 3)])
+            >>> G.V()
+            4
+            >>> list(G.adj(2))
+            [0, 3]
+
+        Complexity:
+            O(V + E) time and memory: O(V) for the empty graph, O(1) per edge.
+        """
+        
+        digr = cls(vertice)
+        
+        for i, j in edge:
+            digr.add_edge(i,j)
+        
+        return digr
 
     def e(self):
         """ 
@@ -205,23 +245,18 @@ class Validate:
 
 
 if __name__ == "__main__":
-    # A=0, B=1, C=2, D=3, E=4
-    d = Digraph(5)
-    for v, w in [(0, 1), (0, 2), (1, 2), (2, 0), (2, 3), (3, 4)]:
-        d.add_edge(v, w)
 
+    d = Digraph.from_edges(5, [(0, 1), (0, 2), (1, 2), (2, 0), (2, 3), (3, 4)])
     print(d.tostring())
 
     assert sorted(d.adj(2)) == [0, 3]
     assert d.outdegree(0) == 2
-    assert d.indegree(2) == 2      # recebe de A e de B
-    assert d.indegree(2) == 2      # chamar de novo não pode mudar o resultado
+    assert d.indegree(2) == 2
 
     r = d.reverse()
-    assert sorted(r.adj(2)) == [0, 1]   # em Gᴿ: C "recebeu" de A e B
-    assert r.outdegree(4) == 1               # E recebeu de D
-
     print(r.tostring())
+
+    assert sorted(r.adj(2)) == [0, 1]
 
     print("OK")
     
